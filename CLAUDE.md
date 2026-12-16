@@ -103,6 +103,10 @@ ktlint/detekt/spotless는 아직 설정되지 않았다. 정적 분석은 Androi
 
 - Gradle 8.13, AGP 8.11.2, Kotlin 2.0.21
 - `compileSdk`/`targetSdk` 36, `minSdk` 26 — 26~36 사이에 추가된 API는 버전 분기가 필요하다
+- AndroidX 라이브러리는 AGP 8.11.2·compileSdk 36과 호환되는 버전까지만 쓴다. 그래서
+  `core-ktx`는 1.17.0, `lifecycle-*`는 2.9.4에 고정했다(1.19.0·2.11.0부터 AGP 9.1·compileSdk 37
+  필요). 새 의존성을 추가하거나 버전을 올릴 때도 이 조건을 확인하고, 이보다 올려야 하면
+  AGP·compileSdk 업그레이드를 먼저 사람과 합의한다
 - Java/Kotlin JVM 타깃 11
 - Compose는 `kotlin-compose` 컴파일러 플러그인과 Compose BOM을 쓴다. Compose 아티팩트 버전은
   BOM에서 오므로 카탈로그 항목에 일부러 버전을 적지 않았다

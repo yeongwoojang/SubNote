@@ -1,3 +1,46 @@
 <resources>
     <string name="app_name">SubNote</string>
+
+    <!-- 공통 -->
+    <string name="amount_won">%1$s원</string>
+    <string name="cycle_weekly">매주</string>
+    <string name="cycle_monthly">매월</string>
+    <string name="cycle_yearly">매년</string>
+    <string name="action_back">뒤로</string>
+
+    <!-- 목록 -->
+    <string name="list_due_total_title">이번 달 결제 예정</string>
+    <string name="list_empty_message">등록된 구독이 없어요.\n구독을 추가해 지출을 한눈에 확인해 보세요.</string>
+    <string name="list_add">구독 추가</string>
+    <string name="list_item_detail">%1$s · 다음 결제 %2$s</string>
+    <string name="list_delete">%1$s 삭제</string>
+    <string name="delete_dialog_message">%1$s 구독을 삭제할까요?</string>
+    <string name="delete_dialog_confirm">삭제</string>
+    <string name="delete_dialog_cancel">취소</string>
+
+    <!-- 등록 / 수정 -->
+    <string name="edit_title_add">구독 추가</string>
+    <string name="edit_title_edit">구독 수정</string>
+    <string name="edit_save">저장</string>
+    <string name="edit_name_label">서비스명</string>
+    <string name="edit_amount_label">결제 금액 (원)</string>
+    <string name="edit_cycle_label">결제 주기</string>
+    <string name="edit_date_label">다음 결제일</string>
+    <string name="edit_date_placeholder">날짜를 선택하세요</string>
+    <string name="edit_date_pick">날짜 선택</string>
+    <string name="edit_payment_label">결제 수단 (선택)</string>
+    <string name="edit_payment_hint">예: 신한카드. 카드번호·계좌번호는 적지 마세요.</string>
+    <string name="edit_memo_label">메모 (선택)</string>
+    <string name="date_picker_confirm">확인</string>
+    <string name="date_picker_cancel">취소</string>
+
+    <!-- 입력 오류 -->
+    <string name="error_name_blank">서비스명을 입력하세요.</string>
+    <string name="error_amount_blank">결제 금액을 입력하세요.</string>
+    <string name="error_amount_decimal">금액은 소수점 없이 원 단위 정수로 입력하세요.</string>
+    <string name="error_amount_not_number">금액은 숫자로만 입력하세요.</string>
+    <string name="error_amount_not_positive">금액은 0원보다 커야 해요.</string>
+    <string name="error_amount_too_large">금액이 너무 커요.</string>
+    <string name="error_cycle_missing">결제 주기를 선택하세요.</string>
+    <string name="error_date_missing">다음 결제일을 선택하세요.</string>
 </resources>
