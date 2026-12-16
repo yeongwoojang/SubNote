@@ -167,4 +167,30 @@ class BillingCalculatorTest {
         val subs = listOf(sub(1, 10_000, MONTHLY, date(2027, 1, 31)))
         assertEquals(10_000L, BillingCalculator.dueTotalThisMonth(subs, date(2027, 2, 10)))
     }
+
+    // --- 알림용 날짜 ---
+
+    @Test
+    fun `다음 회차 결제일`() {
+        val monthly31 = sub(1, 1_000, MONTHLY, date(2027, 1, 31))
+        assertEquals(date(2027, 3, 31), BillingCalculator.billingDateAfter(monthly31, date(2027, 2, 28)))
+        val weekly = sub(2, 1_000, WEEKLY, date(2026, 12, 1))
+        assertEquals(date(2026, 12, 15), BillingCalculator.billingDateAfter(weekly, date(2026, 12, 8)))
+        val yearly = sub(3, 1_000, YEARLY, date(2024, 2, 29))
+        assertEquals(date(2028, 2, 29), BillingCalculator.billingDateAfter(yearly, date(2027, 2, 28)))
+    }
+
+    @Test
+    fun `결제일 며칠 전 날짜는 달과 해를 넘어간다`() {
+        assertEquals(date(2027, 2, 26), BillingCalculator.daysBefore(date(2027, 3, 1), 3))
+        assertEquals(date(2026, 12, 31), BillingCalculator.daysBefore(date(2027, 1, 1), 1))
+        assertEquals(date(2027, 1, 1), BillingCalculator.daysBefore(date(2027, 1, 1), 0))
+    }
+
+    @Test
+    fun `결제일까지 남은 날 수`() {
+        assertEquals(0L, BillingCalculator.daysUntil(date(2026, 12, 16), date(2026, 12, 16)))
+        assertEquals(1L, BillingCalculator.daysUntil(date(2027, 1, 1), date(2026, 12, 31)))
+        assertEquals(3L, BillingCalculator.daysUntil(date(2027, 3, 1), date(2027, 2, 26)))
+    }
 }

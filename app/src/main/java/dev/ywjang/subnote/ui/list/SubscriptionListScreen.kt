@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -49,8 +50,10 @@ fun SubscriptionListRoute(
     viewModel: SubscriptionListViewModel,
     onAdd: () -> Unit,
     onOpen: (Long) -> Unit,
+    onOpenSettings: () -> Unit,
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val showPermissionPrompt by viewModel.showPermissionPrompt.collectAsStateWithLifecycle()
 
     // 화면에 돌아올 때마다 오늘 날짜 기준으로 다시 계산한다(자정이나 달이 바뀐 경우).
     LifecycleResumeEffect(viewModel) {
@@ -63,7 +66,12 @@ fun SubscriptionListRoute(
         onAdd = onAdd,
         onOpen = onOpen,
         onDelete = viewModel::requestDelete,
+        onOpenSettings = onOpenSettings,
     )
+
+    if (showPermissionPrompt) {
+        NotificationPermissionPrompt(onDone = viewModel::onPermissionPromptDone)
+    }
 
     state.pendingDelete?.let { item ->
         AlertDialog(
@@ -90,10 +98,20 @@ fun SubscriptionListScreen(
     onAdd: () -> Unit,
     onOpen: (Long) -> Unit,
     onDelete: (Long) -> Unit,
+    onOpenSettings: () -> Unit,
 ) {
     val showList = !state.isLoading && state.items.isNotEmpty()
     Scaffold(
-        topBar = { TopAppBar(title = { Text(stringResource(R.string.app_name)) }) },
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(R.string.app_name)) },
+                actions = {
+                    IconButton(onClick = onOpenSettings) {
+                        Icon(Icons.Filled.Notifications, contentDescription = stringResource(R.string.settings_title))
+                    }
+                },
+            )
+        },
         floatingActionButton = {
             if (showList) {
                 FloatingActionButton(onClick = onAdd) {

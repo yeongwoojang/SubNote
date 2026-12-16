@@ -13,8 +13,11 @@ import dev.ywjang.subnote.ui.edit.SubscriptionEditRoute
 import dev.ywjang.subnote.ui.edit.SubscriptionEditViewModel
 import dev.ywjang.subnote.ui.list.SubscriptionListRoute
 import dev.ywjang.subnote.ui.list.SubscriptionListViewModel
+import dev.ywjang.subnote.ui.settings.ReminderSettingsRoute
+import dev.ywjang.subnote.ui.settings.ReminderSettingsViewModel
 
 private const val ROUTE_LIST = "list"
+private const val ROUTE_SETTINGS = "settings"
 private const val ARG_ID = "id"
 private const val NO_ID = -1L
 private const val ROUTE_EDIT = "edit?$ARG_ID={$ARG_ID}"
@@ -30,10 +33,17 @@ fun SubNoteNavHost() {
         composable(ROUTE_LIST) {
             SubscriptionListRoute(
                 viewModel = viewModel {
-                    SubscriptionListViewModel(container.subscriptionRepository, container.clock)
+                    SubscriptionListViewModel(container.subscriptionRepository, container.reminderStore, container.clock)
                 },
                 onAdd = { navController.navigate(editRoute(null)) },
                 onOpen = { navController.navigate(editRoute(it)) },
+                onOpenSettings = { navController.navigate(ROUTE_SETTINGS) },
+            )
+        }
+        composable(ROUTE_SETTINGS) {
+            ReminderSettingsRoute(
+                viewModel = viewModel { ReminderSettingsViewModel(container.reminderCoordinator) },
+                onBack = { navController.popBackStack(ROUTE_LIST, inclusive = false) },
             )
         }
         composable(

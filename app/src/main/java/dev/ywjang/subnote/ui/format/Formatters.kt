@@ -14,9 +14,11 @@ private val dateFormatter = DateTimeFormatter.ofPattern("yyyy년 M월 d일 (E)",
 
 fun formatDate(date: LocalDate): String = date.format(dateFormatter)
 
+/** 천 단위 구분 쉼표를 넣은 숫자(예: 13,500). */
+fun groupedNumber(amountWon: Long): String = NumberFormat.getNumberInstance(Locale.KOREA).format(amountWon)
+
 @Composable
-fun formatWon(amountWon: Long): String =
-    stringResource(R.string.amount_won, NumberFormat.getNumberInstance(Locale.KOREA).format(amountWon))
+fun formatWon(amountWon: Long): String = stringResource(R.string.amount_won, groupedNumber(amountWon))
 
 @get:StringRes
 val BillingCycle.labelRes: Int

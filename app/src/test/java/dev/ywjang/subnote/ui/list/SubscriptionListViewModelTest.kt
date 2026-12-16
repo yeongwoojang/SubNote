@@ -3,6 +3,7 @@ package dev.ywjang.subnote.ui.list
 import dev.ywjang.subnote.domain.model.BillingCycle
 import dev.ywjang.subnote.domain.model.Subscription
 import dev.ywjang.subnote.domain.model.SubscriptionDraft
+import dev.ywjang.subnote.testing.FakeReminderStore
 import dev.ywjang.subnote.testing.FakeSubscriptionRepository
 import dev.ywjang.subnote.testing.MainDispatcherRule
 import dev.ywjang.subnote.testing.MutableClock
@@ -24,12 +25,13 @@ class SubscriptionListViewModelTest {
     val mainDispatcherRule = MainDispatcherRule()
 
     private val clock = MutableClock(LocalDate.of(2026, 12, 16))
+    private val reminderStore = FakeReminderStore()
 
     private fun sub(id: Long, name: String, amount: Long, anchor: LocalDate, cycle: BillingCycle = BillingCycle.MONTHLY) =
         Subscription(id, name, amount, cycle, anchor, null, null)
 
     private fun TestScope.createViewModel(repo: FakeSubscriptionRepository): SubscriptionListViewModel {
-        val viewModel = SubscriptionListViewModel(repo, clock)
+        val viewModel = SubscriptionListViewModel(repo, reminderStore, clock)
         // stateIn(WhileSubscribed)이 동작하도록 구독자를 붙인다.
         viewModel.uiState.launchIn(backgroundScope)
         return viewModel
@@ -137,5 +139,30 @@ class SubscriptionListViewModelTest {
         viewModel.refresh()
 
         assertEquals(10_000L, viewModel.uiState.value.dueTotalThisMonthWon)
+    }
+
+    // --- 명세 003: 알림 허락 요청 ---
+
+    @Test
+    fun `허락 요청 상태면 목록 화면에 요청을 띄운다`() = runTest(UnconfinedTestDispatcher()) {
+        val viewModel = createViewModel(FakeSubscriptionRepository())
+        viewModel.showPermissionPrompt.launchIn(backgroundScope)
+        assertFalse(viewModel.showPermissionPrompt.value)
+
+        reminderStore.setPermissionPromptPending(true)
+
+        assertTrue(viewModel.showPermissionPrompt.value)
+    }
+
+    @Test
+    fun `허락 요청이 끝나면 다시 요청하지 않는다`() = runTest(UnconfinedTestDispatcher()) {
+        val viewModel = createViewModel(FakeSubscriptionRepository())
+        viewModel.showPermissionPrompt.launchIn(backgroundScope)
+        reminderStore.setPermissionPromptPending(true)
+
+        viewModel.onPermissionPromptDone()
+
+        assertFalse(viewModel.showPermissionPrompt.value)
+        assertTrue(reminderStore.permissionRequested)
     }
 }

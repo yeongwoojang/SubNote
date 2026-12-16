@@ -44,6 +44,18 @@ object BillingCalculator {
             .sumOf { it.amountWon }
     }
 
+    /** [billingDate] 다음 회차의 결제일. [billingDate]는 이 구독의 결제일 중 하나여야 한다. */
+    fun billingDateAfter(subscription: Subscription, billingDate: LocalDate): LocalDate =
+        nextBillingDate(subscription, billingDate.plusDays(1))
+
+    /** 결제일 [daysBefore]일 전의 날짜. 알림을 보낼 날을 정할 때 쓴다. */
+    fun daysBefore(billingDate: LocalDate, daysBefore: Int): LocalDate =
+        billingDate.minusDays(daysBefore.toLong())
+
+    /** [today]부터 [billingDate]까지 남은 날 수. 알림에 "내일", "3일 후"를 쓸 때 쓴다. */
+    fun daysUntil(billingDate: LocalDate, today: LocalDate): Long =
+        ChronoUnit.DAYS.between(today, billingDate)
+
     private fun occurrence(anchorDate: LocalDate, cycle: BillingCycle, period: Long): LocalDate =
         when (cycle) {
             BillingCycle.WEEKLY -> anchorDate.plusWeeks(period)

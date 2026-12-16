@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.ywjang.subnote.domain.billing.BillingCalculator
 import dev.ywjang.subnote.domain.model.BillingCycle
+import dev.ywjang.subnote.domain.reminder.ReminderStore
 import dev.ywjang.subnote.domain.subscription.SubscriptionRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -33,8 +34,22 @@ data class SubscriptionListUiState(
 
 class SubscriptionListViewModel(
     private val repository: SubscriptionRepository,
+    private val reminderStore: ReminderStore,
     private val clock: Clock,
 ) : ViewModel() {
+
+    /** 첫 구독을 저장해 알림 허락을 요청해야 하는지(명세 003). */
+    val showPermissionPrompt: StateFlow<Boolean> = reminderStore.permissionPromptPending.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5_000),
+        initialValue = false,
+    )
+
+    /** 허락 요청이 끝났다(허락·거부·나중에 무관). 다시 요청하지 않는다. */
+    fun onPermissionPromptDone() {
+        reminderStore.permissionRequested = true
+        reminderStore.setPermissionPromptPending(false)
+    }
 
     // 화면에 다시 돌아올 때마다 올려서, 날짜가 바뀌었으면 오늘 기준으로 다시 계산하게 한다.
     private val refreshTick = MutableStateFlow(0)

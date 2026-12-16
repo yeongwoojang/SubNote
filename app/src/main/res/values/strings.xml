@@ -43,4 +43,31 @@
     <string name="error_amount_too_large">금액이 너무 커요.</string>
     <string name="error_cycle_missing">결제 주기를 선택하세요.</string>
     <string name="error_date_missing">다음 결제일을 선택하세요.</string>
+
+    <!-- 결제일 알림 (명세 003) -->
+    <string name="reminder_channel_name">결제일 알림</string>
+    <string name="reminder_channel_description">구독 결제일 전에 알려 드려요.</string>
+    <string name="reminder_when_today">오늘 결제 예정</string>
+    <string name="reminder_when_tomorrow">내일 결제 예정</string>
+    <string name="reminder_when_days">%1$d일 후 결제 예정</string>
+    <string name="reminder_title_count">%1$s %2$d건</string>
+    <string name="reminder_line">%1$s %2$s</string>
+    <string name="reminder_public_text">결제 예정인 구독이 있습니다</string>
+
+    <!-- 알림 허락 요청 -->
+    <string name="permission_prompt_title">알림 허용</string>
+    <string name="permission_prompt_message">결제일 전에 알려 드리려면 알림을 허용해 주세요.</string>
+    <string name="permission_prompt_continue">계속</string>
+    <string name="permission_prompt_later">나중에</string>
+
+    <!-- 알림 설정 -->
+    <string name="settings_title">알림 설정</string>
+    <string name="settings_enabled_label">결제일 알림</string>
+    <string name="settings_lead_label">알림 시점</string>
+    <string name="settings_lead_same_day">결제일 당일</string>
+    <string name="settings_lead_one_day">1일 전</string>
+    <string name="settings_lead_three_days">3일 전</string>
+    <string name="settings_lead_time_hint">선택한 날 오전 9시 무렵에 알려 드려요.</string>
+    <string name="settings_blocked_message">기기 설정에서 알림이 꺼져 있어 알림을 받을 수 없습니다.</string>
+    <string name="settings_open_device_settings">기기 알림 설정 열기</string>
 </resources>
