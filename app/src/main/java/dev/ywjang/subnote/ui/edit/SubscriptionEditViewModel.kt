@@ -3,6 +3,9 @@ package dev.ywjang.subnote.ui.edit
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.ywjang.subnote.domain.billing.BillingCalculator
+import dev.ywjang.subnote.domain.catalog.CatalogSearch
+import dev.ywjang.subnote.domain.catalog.CatalogService
+import dev.ywjang.subnote.domain.catalog.ServiceCatalog
 import dev.ywjang.subnote.domain.model.BillingCycle
 import dev.ywjang.subnote.domain.model.Subscription
 import dev.ywjang.subnote.domain.subscription.InputError
@@ -22,6 +25,8 @@ data class SubscriptionEditUiState(
     val isEditing: Boolean,
     val isLoading: Boolean = isEditing,
     val name: String = "",
+    /** 서비스명 입력값과 일치하는 카탈로그 후보. 비어 있으면 후보 목록을 보여주지 않는다. */
+    val nameSuggestions: List<String> = emptyList(),
     val amountText: String = "",
     val cycle: BillingCycle? = null,
     val billingDate: LocalDate? = null,
@@ -38,6 +43,7 @@ data class SubscriptionEditUiState(
  */
 class SubscriptionEditViewModel(
     private val repository: SubscriptionRepository,
+    private val catalog: ServiceCatalog,
     private val clock: Clock,
     private val subscriptionId: Long?,
 ) : ViewModel() {
@@ -47,8 +53,13 @@ class SubscriptionEditViewModel(
 
     private var original: Subscription? = null
     private var originalShownDate: LocalDate? = null
+    private var catalogServices: List<CatalogService> = emptyList()
 
     init {
+        viewModelScope.launch {
+            // 카탈로그를 못 읽어도 직접 입력으로 등록할 수 있어야 하므로 후보 없이 계속한다.
+            catalogServices = runCatching { catalog.services() }.getOrDefault(emptyList())
+        }
         if (subscriptionId != null) load(subscriptionId)
     }
 
@@ -78,8 +89,19 @@ class SubscriptionEditViewModel(
     }
 
     fun onNameChange(value: String) = _uiState.update {
-        it.copy(name = value, errors = it.errors - InputError.NAME_BLANK)
+        it.copy(
+            name = value,
+            nameSuggestions = CatalogSearch.suggest(catalogServices, value),
+            errors = it.errors - InputError.NAME_BLANK,
+        )
     }
+
+    /** 후보를 고르면 서비스명만 채운다. 금액·결제 주기는 요금제마다 달라 건드리지 않는다. */
+    fun onNameSuggestionSelect(name: String) = _uiState.update {
+        it.copy(name = name, nameSuggestions = emptyList(), errors = it.errors - InputError.NAME_BLANK)
+    }
+
+    fun dismissNameSuggestions() = _uiState.update { it.copy(nameSuggestions = emptyList()) }
 
     fun onAmountChange(value: String) = _uiState.update {
         it.copy(amountText = value, errors = it.errors - AMOUNT_ERRORS)

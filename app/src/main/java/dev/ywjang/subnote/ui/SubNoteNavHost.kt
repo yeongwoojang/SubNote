@@ -48,7 +48,12 @@ fun SubNoteNavHost() {
             val id = entry.arguments?.getLong(ARG_ID)?.takeIf { it != NO_ID }
             SubscriptionEditRoute(
                 viewModel = viewModel {
-                    SubscriptionEditViewModel(container.subscriptionRepository, container.clock, id)
+                    SubscriptionEditViewModel(
+                        repository = container.subscriptionRepository,
+                        catalog = container.serviceCatalog,
+                        clock = container.clock,
+                        subscriptionId = id,
+                    )
                 },
                 onClose = { navController.popBackStack(ROUTE_LIST, inclusive = false) },
             )

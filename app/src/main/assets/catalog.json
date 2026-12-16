@@ -1,0 +1,212 @@
+{
+  "services": [
+    {
+      "name": "넷플릭스",
+      "aliases": [
+        "Netflix"
+      ]
+    },
+    {
+      "name": "유튜브 프리미엄",
+      "aliases": [
+        "YouTube Premium"
+      ]
+    },
+    {
+      "name": "디즈니플러스",
+      "aliases": [
+        "Disney+",
+        "디즈니+"
+      ]
+    },
+    {
+      "name": "티빙",
+      "aliases": [
+        "TVING"
+      ]
+    },
+    {
+      "name": "웨이브",
+      "aliases": [
+        "Wavve"
+      ]
+    },
+    {
+      "name": "쿠팡플레이",
+      "aliases": [
+        "Coupang Play"
+      ]
+    },
+    {
+      "name": "왓챠",
+      "aliases": [
+        "Watcha"
+      ]
+    },
+    {
+      "name": "애플 TV+",
+      "aliases": [
+        "Apple TV+"
+      ]
+    },
+    {
+      "name": "라프텔",
+      "aliases": [
+        "Laftel"
+      ]
+    },
+    {
+      "name": "멜론",
+      "aliases": [
+        "Melon"
+      ]
+    },
+    {
+      "name": "지니뮤직",
+      "aliases": [
+        "Genie Music"
+      ]
+    },
+    {
+      "name": "스포티파이",
+      "aliases": [
+        "Spotify"
+      ]
+    },
+    {
+      "name": "애플 뮤직",
+      "aliases": [
+        "Apple Music"
+      ]
+    },
+    {
+      "name": "벅스",
+      "aliases": [
+        "Bugs"
+      ]
+    },
+    {
+      "name": "플로",
+      "aliases": [
+        "FLO"
+      ]
+    },
+    {
+      "name": "바이브",
+      "aliases": [
+        "VIBE"
+      ]
+    },
+    {
+      "name": "유튜브 뮤직",
+      "aliases": [
+        "YouTube Music"
+      ]
+    },
+    {
+      "name": "쿠팡 와우",
+      "aliases": [
+        "Coupang WOW",
+        "로켓와우"
+      ]
+    },
+    {
+      "name": "네이버플러스 멤버십",
+      "aliases": [
+        "Naver Plus"
+      ]
+    },
+    {
+      "name": "배민클럽",
+      "aliases": [
+        "Baemin Club"
+      ]
+    },
+    {
+      "name": "컬리멤버스",
+      "aliases": [
+        "Kurly Members"
+      ]
+    },
+    {
+      "name": "밀리의 서재",
+      "aliases": [
+        "Millie"
+      ]
+    },
+    {
+      "name": "리디",
+      "aliases": [
+        "RIDI",
+        "리디셀렉트"
+      ]
+    },
+    {
+      "name": "윌라",
+      "aliases": [
+        "Welaaa"
+      ]
+    },
+    {
+      "name": "iCloud+",
+      "aliases": [
+        "아이클라우드"
+      ]
+    },
+    {
+      "name": "Google One",
+      "aliases": [
+        "구글 원"
+      ]
+    },
+    {
+      "name": "Microsoft 365",
+      "aliases": [
+        "마이크로소프트 365",
+        "오피스 365"
+      ]
+    },
+    {
+      "name": "Adobe Creative Cloud",
+      "aliases": [
+        "어도비"
+      ]
+    },
+    {
+      "name": "Notion",
+      "aliases": [
+        "노션"
+      ]
+    },
+    {
+      "name": "ChatGPT Plus",
+      "aliases": [
+        "챗GPT"
+      ]
+    },
+    {
+      "name": "Claude Pro",
+      "aliases": [
+        "클로드"
+      ]
+    },
+    {
+      "name": "닌텐도 스위치 온라인",
+      "aliases": [
+        "Nintendo Switch Online"
+      ]
+    },
+    {
+      "name": "PlayStation Plus",
+      "aliases": [
+        "플레이스테이션 플러스"
+      ]
+    },
+    {
+      "name": "Xbox Game Pass",
+      "aliases": [
+        "엑스박스 게임패스"
+      ]
+    }
+  ]
+}

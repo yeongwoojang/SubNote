@@ -18,11 +18,15 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MenuAnchorType
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -64,6 +68,8 @@ fun SubscriptionEditRoute(
         onBack = onClose,
         onSave = viewModel::save,
         onNameChange = viewModel::onNameChange,
+        onNameSuggestionSelect = viewModel::onNameSuggestionSelect,
+        onNameSuggestionsDismiss = viewModel::dismissNameSuggestions,
         onAmountChange = viewModel::onAmountChange,
         onCycleChange = viewModel::onCycleChange,
         onBillingDateChange = viewModel::onBillingDateChange,
@@ -79,6 +85,8 @@ fun SubscriptionEditScreen(
     onBack: () -> Unit,
     onSave: () -> Unit,
     onNameChange: (String) -> Unit,
+    onNameSuggestionSelect: (String) -> Unit,
+    onNameSuggestionsDismiss: () -> Unit,
     onAmountChange: (String) -> Unit,
     onCycleChange: (BillingCycle) -> Unit,
     onBillingDateChange: (LocalDate) -> Unit,
@@ -120,15 +128,13 @@ fun SubscriptionEditScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            val nameError = state.errors.messageFor(InputError.NAME_BLANK)
-            OutlinedTextField(
-                value = state.name,
-                onValueChange = onNameChange,
-                label = { Text(stringResource(R.string.edit_name_label)) },
-                singleLine = true,
-                isError = nameError != null,
-                supportingText = nameError?.let { { Text(stringResource(it)) } },
-                modifier = Modifier.fillMaxWidth(),
+            ServiceNameField(
+                name = state.name,
+                suggestions = state.nameSuggestions,
+                errorRes = state.errors.messageFor(InputError.NAME_BLANK),
+                onNameChange = onNameChange,
+                onSuggestionSelect = onNameSuggestionSelect,
+                onSuggestionsDismiss = onNameSuggestionsDismiss,
             )
 
             val amountError = state.errors.firstMessageOf(
@@ -203,6 +209,48 @@ fun SubscriptionEditScreen(
                 showDatePicker = false
             },
         )
+    }
+}
+
+/** 서비스명 입력란. 입력과 일치하는 카탈로그 후보를 아래에 보여준다(명세 002). */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ServiceNameField(
+    name: String,
+    suggestions: List<String>,
+    @StringRes errorRes: Int?,
+    onNameChange: (String) -> Unit,
+    onSuggestionSelect: (String) -> Unit,
+    onSuggestionsDismiss: () -> Unit,
+) {
+    ExposedDropdownMenuBox(
+        expanded = suggestions.isNotEmpty(),
+        // 후보 목록은 입력에 따라 열리므로, 사용자가 상자를 눌러 여닫는 동작은 무시한다.
+        onExpandedChange = {},
+    ) {
+        OutlinedTextField(
+            value = name,
+            onValueChange = onNameChange,
+            label = { Text(stringResource(R.string.edit_name_label)) },
+            singleLine = true,
+            isError = errorRes != null,
+            supportingText = errorRes?.let { { Text(stringResource(it)) } },
+            modifier = Modifier
+                .fillMaxWidth()
+                .menuAnchor(MenuAnchorType.PrimaryEditable),
+        )
+        ExposedDropdownMenu(
+            expanded = suggestions.isNotEmpty(),
+            onDismissRequest = onSuggestionsDismiss,
+        ) {
+            suggestions.forEach { suggestion ->
+                DropdownMenuItem(
+                    text = { Text(suggestion) },
+                    onClick = { onSuggestionSelect(suggestion) },
+                    contentPadding = ExposedDropdownMenuDefaults.ItemContentPadding,
+                )
+            }
+        }
     }
 }
 
